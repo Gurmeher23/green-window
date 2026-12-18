@@ -56,6 +56,10 @@ const baseline = computed(() => {
 
 const saving = (w?: Window) =>
   w ? costEur(baseline.value.price, kw.value, hours.value) - costEur(w.avgPrice, kw.value, hours.value) : 0;
+const savingText = (w?: Window) => {
+  const s = saving(w);
+  return s >= 0 ? `Saves ${eur(s)} EUR vs ${baseline.value.label}` : `Costs ${eur(-s)} EUR more than ${baseline.value.label}`;
+};
 
 onMounted(async () => {
   try {
@@ -85,7 +89,7 @@ const greenBox = computed(() => box(green.value));
 const hourTicks = [0, 3, 6, 9, 12, 15, 18, 21];
 
 const fill = (g: number | null) =>
-  g == null ? "#9aa3ad" : `hsl(${Math.round(95 + 45 * g)} ${Math.round(30 + 50 * g)}% ${Math.round(64 - 24 * g)}%)`;
+  g == null ? "#9aa3ad" : `hsl(${Math.round(95 + 45 * g)} ${Math.round(10 + 80 * g)}% ${Math.round(70 - 30 * g)}%)`;
 const eur = (v: number) => v.toLocaleString("en-GB", { maximumFractionDigits: 0 });
 const pct = (g: number | null) => (g == null ? "n/a" : `${Math.round(g * 100)} %`);
 const range = (w: Window) => `${fmtTime(w.start)} to ${fmtTime(w.end)}`;
@@ -127,19 +131,19 @@ const range = (w: Window) => `${fmtTime(w.start)} to ${fmtTime(w.end)}`;
           <h2>Cheapest</h2>
           <p class="big">{{ range(cheap) }}</p>
           <p>{{ eur(cheap.avgPrice) }} EUR/MWh, {{ pct(cheap.avgGreen) }} renewable</p>
-          <p class="save">Saves {{ eur(saving(cheap)) }} EUR vs {{ baseline.label }} ({{ eur(costEur(cheap.avgPrice, kw, hours)) }} EUR total)</p>
+          <p class="save">{{ savingText(cheap) }} ({{ eur(costEur(cheap.avgPrice, kw, hours)) }} EUR for the run)</p>
         </article>
         <article class="card green" v-if="green">
           <h2>Greenest</h2>
           <p class="big">{{ range(green) }}</p>
           <p>{{ pct(green.avgGreen) }} renewable, {{ eur(green.avgPrice) }} EUR/MWh</p>
-          <p class="save">Saves {{ eur(saving(green)) }} EUR vs {{ baseline.label }}</p>
+          <p class="save">{{ savingText(green) }}</p>
         </article>
         <article class="card both" v-if="both">
           <h2>Best of both</h2>
           <p class="big">{{ range(both) }}</p>
           <p>{{ eur(both.avgPrice) }} EUR/MWh, {{ pct(both.avgGreen) }} renewable</p>
-          <p class="save">Saves {{ eur(saving(both)) }} EUR vs {{ baseline.label }}</p>
+          <p class="save">{{ savingText(both) }}</p>
         </article>
       </section>
 

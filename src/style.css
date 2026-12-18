@@ -32,7 +32,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 48px; }
 h1 { font-size: 2rem; margin: 0 0 4px; letter-spacing: -0.01em; }
 h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 6px; color: var(--muted); }
 .sub { color: var(--muted); margin: 0 0 24px; max-width: 60ch; }
-.controls { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: end; margin-bottom: 20px; }
+.controls { display: flex; flex-wrap: wrap; gap: 20px 32px; align-items: start; margin-bottom: 20px; }
 .controls label { display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--muted); }
 .controls select, .controls input[type="number"] {
   font: inherit; color: var(--text); background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px;
